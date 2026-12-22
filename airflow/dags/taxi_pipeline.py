@@ -12,7 +12,7 @@ def run_job(name):
     )
 
 
-@dag(dag_id="nyc_taxi_pipeline", schedule=None,
+@dag(dag_id="nyc_taxi_pipeline", schedule=timedelta(minutes=2),
      start_date=datetime(2024, 1, 1, tzinfo=timezone.utc),
      catchup=False, max_active_runs=1,
      tags=["nibm", "lab04"])
@@ -35,7 +35,7 @@ def taxi_pipeline():
 
     preflight() >> ingest() >> build_models() >> reconcile()
 
-    preflight()
+    
 
 
 taxi_pipeline()
